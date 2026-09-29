@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/*  Tokens de thème — pilotés par l'attribut [data-theme] sur <html>   */
+/* ------------------------------------------------------------------ */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Mauve etrusque #723E64 + Glycine #CB9FDC */
+  --c-base: #150b13;
+  --c-elevated: #221520;
+  --c-surface: rgb(254 231 241 / 0.045);
+  --c-surface-strong: rgb(254 231 241 / 0.08);
+  --c-line: rgb(203 159 220 / 0.26);
+  --c-line-strong: rgb(203 159 220 / 0.52);
+  --c-ink: #f9eff6;
+  --c-muted: #b7a0b2;
+  --c-primary: #cb9fdc;
+  --c-primary-soft: #e2bceb;
+  --c-primary-contrast: #22101d;
+
+  --glow-strong: rgb(203 159 220 / 0.28);
+  --glow-soft: rgb(114 62 100 / 0.35);
+  --star: #fee7f1;
+  --star-accent: #cb9fdc;
+  --grid-line: rgb(203 159 220 / 0.07);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Coquille d'oeuf #FDE9E0 + Caisse de nymphe #FEE7F1 */
+  --c-base: #fde9e0;
+  --c-elevated: #fee7f1;
+  --c-surface: rgb(255 255 255 / 0.62);
+  --c-surface-strong: rgb(255 255 255 / 0.85);
+  --c-line: rgb(114 62 100 / 0.2);
+  --c-line-strong: rgb(114 62 100 / 0.42);
+  --c-ink: #2e1727;
+  --c-muted: #6f4f66;
+  --c-primary: #723e64;
+  --c-primary-soft: #8f4f7c;
+  --c-primary-contrast: #fee7f1;
+
+  --glow-strong: rgb(114 62 100 / 0.18);
+  --glow-soft: rgb(203 159 220 / 0.24);
+  --star: #723e64;
+  --star-accent: #b07aa0;
+  --grid-line: rgb(114 62 100 / 0.07);
+}
+
+@theme inline {
+  /*
+   * `canvas` et non `base` : Tailwind génère aussi l'utilitaire de taille
+   * `text-base`, et un token `--color-base` transformerait `text-base` en
+   * utilitaire de couleur — le texte prendrait la couleur du fond.
+   */
+  --color-canvas: var(--c-base);
+  --color-elevated: var(--c-elevated);
+  --color-surface: var(--c-surface);
+  --color-surface-strong: var(--c-surface-strong);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-primary-soft: var(--c-primary-soft);
+  --color-primary-contrast: var(--c-primary-contrast);
+
+  --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', monospace;
+
+  --radius-card: 1.25rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* hauteur de la navbar flottante + marge de confort */
+    scroll-padding-top: 7.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--c-base);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-primary-soft);
+    outline-offset: 3px;
+    border-radius: 0.35rem;
+  }
+
+  ::selection {
+    background: var(--c-primary);
+    color: var(--c-primary-contrast);
+  }
+
+  /* Scrollbar discrète et cohérente avec le thème */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-line-strong) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilitaires du design system                                       */
+/* ------------------------------------------------------------------ */
+
+@utility glass {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-line);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+@utility glass-strong {
+  background-color: color-mix(in srgb, var(--c-elevated) 82%, transparent);
+  border: 1px solid var(--c-line);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+@utility text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--c-ink) 0%,
+    var(--c-ink) 35%,
+    var(--c-primary-soft) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-primary {
+  box-shadow:
+    0 0 0 1px var(--c-line),
+    0 12px 40px -12px var(--glow-strong);
+}
+
+@utility section-shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Accessibilité : mouvement réduit                                   */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

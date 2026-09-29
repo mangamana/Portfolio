@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#150B13" />
+
+    <title>MANGAMANA PIDÉNAM | IA &amp; Big Data</title>
+    <meta
+      name="description"
+      content="Portfolio de MANGAMANA PIDÉNAM, étudiante en Intelligence Artificielle et Big Data, passionnée par le développement logiciel, les données et l'intelligence artificielle."
+    />
+    <meta name="author" content="MANGAMANA PIDÉNAM" />
+    <meta
+      name="keywords"
+      content="MANGAMANA PIDÉNAM, portfolio, intelligence artificielle, big data, développement web, Django, React, Python, SQL, Lomé, Togo"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="MANGAMANA PIDÉNAM | IA & Big Data" />
+    <meta
+      property="og:description"
+      content="Étudiante en Intelligence Artificielle et Big Data. Développement logiciel, bases de données, analyse de données et IA."
+    />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:image:alt" content="Portfolio de MANGAMANA PIDÉNAM — IA & Big Data" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MANGAMANA PIDÉNAM | IA & Big Data" />
+    <meta
+      name="twitter:description"
+      content="Étudiante en Intelligence Artificielle et Big Data. Développement logiciel, bases de données, analyse de données et IA."
+    />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Applique le thème enregistré avant le premier rendu pour éviter tout flash.
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme')
+          document.documentElement.dataset.theme = stored === 'light' ? 'light' : 'dark'
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
