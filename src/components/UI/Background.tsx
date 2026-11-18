@@ -33,7 +33,9 @@ export function Background({ theme }: BackgroundProps) {
       <div className="absolute top-[45%] left-[-15%] h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,var(--glow-soft),transparent_65%)] blur-3xl" />
       <div className="absolute bottom-[-10%] left-1/2 h-[28rem] w-[38rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--glow-soft),transparent_70%)] blur-3xl" />
 
-      <StarField theme={theme} />
+      <div className="absolute inset-0 opacity-55">
+        <StarField theme={theme} />
+      </div>
     </div>
   )
 }

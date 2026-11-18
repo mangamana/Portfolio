@@ -15,7 +15,7 @@ interface ProjectCardProps {
 const MAX_TECH = 4
 
 export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
-  const { name, summary, tech, status, github, demo, icon, accent } = project
+  const { name, summary, tech, status, github, demo, icon, accent, image } = project
   const titleId = `projet-${project.id}-titre`
   const visibleTech = tech.slice(0, MAX_TECH)
   const hiddenTech = tech.length - visibleTech.length
@@ -23,7 +23,7 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
   return (
     <Card interactive className="group h-full" contentClassName="flex h-full flex-col">
       <div className="relative">
-        <ProjectVisual icon={icon} accent={accent} />
+        <ProjectVisual icon={icon} accent={accent} image={image} />
 
         {/* Repères de fiche : numéro à gauche, domaine à droite */}
         <span className="absolute top-3 left-4 font-mono text-[0.68rem] tracking-[0.2em] text-muted/70">

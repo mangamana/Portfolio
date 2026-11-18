@@ -7,21 +7,29 @@ import { cn } from '@/lib/utils'
  * aucun visuel n'est inventé, et le rendu reste net à toutes les tailles.
  */
 const ACCENT_GRADIENTS: Record<ProjectAccent, string> = {
-  violet: 'from-[#CB9FDC]/30 via-[#723E64]/14 to-transparent',
-  indigo: 'from-[#A88FD8]/28 via-[#4B2F6E]/14 to-transparent',
-  fuchsia: 'from-[#EFA6C8]/28 via-[#A03A70]/14 to-transparent',
-  cyan: 'from-[#9FCBDC]/26 via-[#2F6B7A]/12 to-transparent',
-  amber: 'from-[#F0B79C]/26 via-[#B4603A]/12 to-transparent',
+  violet: 'from-[#CB9FDC]/18 via-[#723E64]/9 to-transparent',
+  indigo: 'from-[#A88FD8]/17 via-[#4B2F6E]/9 to-transparent',
+  fuchsia: 'from-[#EFA6C8]/17 via-[#A03A70]/9 to-transparent',
+  cyan: 'from-[#9FCBDC]/16 via-[#2F6B7A]/8 to-transparent',
+  amber: 'from-[#F0B79C]/16 via-[#B4603A]/8 to-transparent',
 }
 
 interface ProjectVisualProps {
   icon: LucideIcon
   accent: ProjectAccent
+  /** Capture d'écran réelle ; remplace l'illustration quand elle est fournie. */
+  image?: string | null
   className?: string
   size?: 'card' | 'modal' | 'spotlight'
 }
 
-export function ProjectVisual({ icon: Icon, accent, className, size = 'card' }: ProjectVisualProps) {
+export function ProjectVisual({
+  icon: Icon,
+  accent,
+  image,
+  className,
+  size = 'card',
+}: ProjectVisualProps) {
   return (
     <div
       aria-hidden
@@ -35,6 +43,19 @@ export function ProjectVisual({ icon: Icon, accent, className, size = 'card' }: 
       )}
     >
       <div className={cn('absolute inset-0 bg-gradient-to-br', ACCENT_GRADIENTS[accent])} />
+
+      {image ? (
+        <img src={image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+      ) : (
+        <Illustration icon={Icon} size={size} />
+      )}
+    </div>
+  )
+}
+
+function Illustration({ icon: Icon, size }: { icon: LucideIcon; size: 'card' | 'modal' | 'spotlight' }) {
+  return (
+    <>
 
       {/* Trame de points, évoque une grille de données */}
       <div
@@ -79,6 +100,6 @@ export function ProjectVisual({ icon: Icon, accent, className, size = 'card' }: 
           <Icon size={size === 'spotlight' ? 30 : 24} />
         </span>
       </div>
-    </div>
+    </>
   )
 }

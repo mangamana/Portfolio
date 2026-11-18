@@ -120,7 +120,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <X size={18} aria-hidden />
             </button>
 
-            <ProjectVisual icon={project.icon} accent={project.accent} size="modal" />
+            <ProjectVisual
+              icon={project.icon}
+              accent={project.accent}
+              image={project.image}
+              size="modal"
+            />
 
             <div className="max-h-[68svh] overflow-y-auto p-6 sm:max-h-[64svh] sm:p-8">
               <h3 id="modale-projet-titre" className="text-2xl sm:text-3xl">

@@ -5,14 +5,10 @@ import { fadeInUp, staggerContainer, viewportOnce } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import { Section, SectionHeading } from '@/components/UI/Section'
 import { ProjectCard } from './ProjectCard'
-import { ProjectSpotlight } from './ProjectSpotlight'
 import { ProjectModal } from './ProjectModal'
 import { getProjectDomain } from './projectMeta'
 
 type FilterId = (typeof projectFilters)[number]['id']
-
-/** Le projet phare ouvre la section ; les autres alimentent la grille. */
-const spotlightProject = projects.find((project) => project.featured) ?? projects[0]
 
 /** Répartition par domaine, calculée une fois à partir des données réelles. */
 const DOMAIN_SUMMARY = Object.entries(
@@ -33,10 +29,7 @@ export function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
   const visibleProjects = useMemo(() => {
-    if (activeFilter === 'tous') {
-      // Le projet phare est déjà présenté au-dessus : on ne le répète pas.
-      return projects.filter((project) => project.id !== spotlightProject.id)
-    }
+    if (activeFilter === 'tous') return projects
     return projects.filter((project) => project.tech.includes(activeFilter))
   }, [activeFilter])
 
@@ -74,19 +67,6 @@ export function Projects() {
           ))}
         </motion.dl>
       </div>
-
-      {/* Projet phare */}
-      {activeFilter === 'tous' && (
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="mt-12"
-        >
-          <ProjectSpotlight project={spotlightProject} onOpen={setSelectedProject} />
-        </motion.div>
-      )}
 
       {/* Filtres par technologie */}
       <motion.div

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "impayai",
+    "name": "IMpayAI",
+    "summary": "Solution intelligente destinée à aider les PME à mieux gérer leurs factures impayées, suivre leurs créances et anticiper les risques de retard de paiement.",
+    "context": "Projet orienté data et intelligence artificielle appliqué à la gestion financière des petites et moyennes entreprises.",
+    "problem": "Les PME manquent souvent d’outils pour suivre précisément leurs créances : les retards de paiement sont détectés tard et les relances se font au cas par cas.",
+    "solution": "Une application qui centralise clients, factures et paiements, met en évidence les retards, et explore une approche orientée IA pour analyser le comportement de paiement et anticiper les risques.",
+    "features": [
+      "Gestion des clients",
+      "Gestion des factures",
+      "Suivi des créances",
+      "Suivi des paiements",
+      "Détection des retards",
+      "Rappels de paiement",
+      "Analyse du comportement de paiement",
+      "Approche orientée IA"
+    ],
+    "tech": [
+      "Python",
+      "Django",
+      "React",
+      "PostgreSQL",
+      "Docker",
+      "IA / Data"
+    ],
+    "role": null,
+    "status": "En développement — toutes les fonctionnalités ne sont pas encore finalisées.",
+    "github": null,
+    "demo": "https://impay-ai-theta.vercel.app",
+    "accent": "violet",
+    "icon": "Brain",
+    "image": null
+  },
+  {
+    "id": "scolarite",
+    "name": "Application de gestion de la scolarité",
+    "summary": "Application de gestion permettant de centraliser les informations relatives aux élèves, aux paiements et à la gestion de la scolarité.",
+    "context": "Application de bureau dédiée à la gestion de la scolarité.",
+    "problem": "Les informations sur les élèves et leurs paiements sont souvent réparties entre plusieurs supports, ce qui complique le suivi.",
+    "solution": "Une application unique qui regroupe les données des élèves, le suivi des paiements et la gestion courante de la scolarité.",
+    "features": [
+      "Gestion des élèves",
+      "Suivi des paiements",
+      "Centralisation des informations de scolarité"
+    ],
+    "tech": [
+      "Python",
+      "Application de bureau",
+      "Base de données"
+    ],
+    "role": null,
+    "status": null,
+    "github": null,
+    "demo": null,
+    "accent": "indigo",
+    "icon": "ScrollText",
+    "image": null
+  },
+  {
+    "id": "stock",
+    "name": "Application de gestion de stock",
+    "summary": "Application Excel/VBA permettant de suivre les entrées et sorties de stock.",
+    "context": "Automatisation bureautique réalisée sous Excel avec VBA.",
+    "problem": "Le suivi manuel des entrées et sorties de stock est long et source d’erreurs.",
+    "solution": "Un classeur Excel piloté par des macros VBA qui enregistre et suit les mouvements de stock.",
+    "features": [
+      "Suivi des entrées",
+      "Suivi des sorties",
+      "Automatisation via VBA"
+    ],
+    "tech": [
+      "Excel",
+      "VBA"
+    ],
+    "role": null,
+    "status": null,
+    "github": null,
+    "demo": null,
+    "accent": "indigo",
+    "icon": "Package",
+    "image": null
+  }
+]
