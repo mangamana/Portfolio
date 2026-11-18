@@ -41,10 +41,10 @@ export const site: SiteConfig = {
     'Passionnée par la technologie et la création de solutions utiles, je transforme des idées en applications concrètes.',
   location: 'Lomé, Togo',
 
-  email: null,
-  github: null,
-  linkedin: null,
-  cvUrl: null,
+  email: 'mariempmd@gmail.com',
+  github: 'https://github.com/mangamana',
+  linkedin: 'https://www.linkedin.com/in/pid%C3%A9nam-marie-mangamana-2092b0358/',
+  cvUrl: '/cv-mangamana-pidenam.pdf',
   contactEndpoint: null,
 }
 

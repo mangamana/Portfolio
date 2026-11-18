@@ -1,4 +1,4 @@
-import { Boxes, GraduationCap, Server, Wrench, type LucideIcon } from 'lucide-react'
+import { GraduationCap, Server, Wrench, type LucideIcon } from 'lucide-react'
 
 export type JourneyCategory = 'formation' | 'projet'
 
@@ -54,18 +54,6 @@ export const academicWork: JourneyEntry[] = [
       'Conception d’applications de gestion couvrant la scolarité, une clinique, un restaurant et un gestionnaire de tâches, avec des back-ends Python/Django et PHP reliés à des bases de données relationnelles.',
     highlights: ['Django', 'PHP', 'MySQL', 'JavaScript'],
     icon: Wrench,
-  },
-  {
-    id: 'travaux-data-ia',
-    category: 'projet',
-    title: 'Travaux orientés données et intelligence artificielle',
-    organisation: null,
-    location: null,
-    period: null,
-    description:
-      'Projet IMpayAI : une solution pensée pour aider les PME à suivre leurs créances et anticiper les retards de paiement, en combinant une application de gestion et une approche orientée IA.',
-    highlights: ['Python', 'Analyse de données', 'IA', 'PostgreSQL'],
-    icon: Boxes,
   },
   {
     id: 'travaux-systemes',
