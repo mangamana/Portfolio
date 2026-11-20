@@ -136,6 +136,32 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </p>
 
               <div className="mt-8 flex flex-col gap-7">
+                {project.gallery.length > 0 && (
+                  <Block title="Captures d’écran">
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                      {[project.image, ...project.gallery]
+                        .filter((src): src is string => !!src)
+                        .map((src) => (
+                          <li key={src}>
+                            <a
+                              href={src}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="block overflow-hidden rounded-xl border border-line transition-colors hover:border-[var(--c-line-strong)]"
+                            >
+                              <img
+                                src={src}
+                                alt={`Capture d’écran de ${project.name}`}
+                                loading="lazy"
+                                className="aspect-[16/10] w-full object-cover object-top"
+                              />
+                            </a>
+                          </li>
+                        ))}
+                    </ul>
+                  </Block>
+                )}
+
                 <Block title="Contexte">
                   <p className="text-sm leading-relaxed text-muted">
                     {project.context ?? 'À compléter'}

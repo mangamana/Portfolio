@@ -51,8 +51,8 @@ export const academicWork: JourneyEntry[] = [
     location: null,
     period: null,
     description:
-      'Conception d’applications de gestion couvrant la scolarité, une clinique, un restaurant et un gestionnaire de tâches, avec des back-ends Python/Django et PHP reliés à des bases de données relationnelles.',
-    highlights: ['Django', 'PHP', 'MySQL', 'JavaScript'],
+      'Développement d’un gestionnaire de tâches full-stack, d’une application de gestion de clinique en PHP avec stockage des données, et d’une interface interactive de restauration en JavaScript.',
+    highlights: ['PHP', 'MySQL', 'HTML / CSS', 'JavaScript'],
     icon: Wrench,
   },
   {

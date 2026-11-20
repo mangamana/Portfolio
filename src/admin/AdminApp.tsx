@@ -39,6 +39,7 @@ function emptyProject(): ProjectData {
     icon: 'Code',
     accent: 'violet',
     image: null,
+    gallery: [],
   }
 }
 
@@ -137,11 +138,12 @@ export function AdminApp() {
     setDirty(true)
   }
 
-  async function uploadImage(file: File) {
-    if (!project) return
+  /** Envoie une image au serveur de dev et renvoie son chemin public. */
+  async function sendImage(file: File): Promise<string | null> {
+    if (!project) return null
     if (!project.id) {
       setNotice({ kind: 'error', text: 'Renseignez d’abord le nom du projet.' })
-      return
+      return null
     }
     try {
       const res = await fetch(`${API}/upload`, {
@@ -151,10 +153,25 @@ export function AdminApp() {
       })
       const body = await res.json()
       if (!res.ok) throw new Error(body.error)
-      update({ image: body.path })
+      return body.path as string
     } catch (error) {
       setNotice({ kind: 'error', text: error instanceof Error ? error.message : 'Échec de l’envoi' })
+      return null
     }
+  }
+
+  async function uploadCover(file: File) {
+    const path = await sendImage(file)
+    if (path) update({ image: path })
+  }
+
+  async function uploadGallery(files: File[]) {
+    const paths: string[] = []
+    for (const file of files) {
+      const path = await sendImage(file)
+      if (path) paths.push(path)
+    }
+    if (paths.length) update({ gallery: [...(project?.gallery ?? []), ...paths] })
   }
 
   async function save() {
@@ -459,8 +476,8 @@ export function AdminApp() {
             </div>
 
             <Field
-              label="Capture d’écran"
-              hint="PNG, JPG, WebP ou GIF. Remplace l’illustration sur le site."
+              label="Image principale"
+              hint="PNG, JPG, WebP ou GIF. Affichée sur la carte à la place de l’illustration."
             >
               <div className="flex flex-wrap items-center gap-4">
                 {project.image && (
@@ -476,7 +493,7 @@ export function AdminApp() {
                   className="text-sm"
                   onChange={(e) => {
                     const file = e.target.files?.[0]
-                    if (file) void uploadImage(file)
+                    if (file) void uploadCover(file)
                     e.target.value = ''
                   }}
                 />
@@ -489,6 +506,47 @@ export function AdminApp() {
                     Retirer l’image
                   </button>
                 )}
+              </div>
+            </Field>
+
+            <Field
+              label="Galerie de captures"
+              hint="Affichées dans la fenêtre de détail du projet. Plusieurs fichiers possibles."
+            >
+              <div className="space-y-3">
+                {project.gallery.length > 0 && (
+                  <ul className="flex flex-wrap gap-3">
+                    {project.gallery.map((src, index) => (
+                      <li key={src} className="space-y-1">
+                        <img
+                          src={src}
+                          alt=""
+                          className="h-20 w-32 rounded-lg border border-line object-cover object-top"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            update({ gallery: project.gallery.filter((_, i) => i !== index) })
+                          }
+                          className="text-xs text-red-400 underline"
+                        >
+                          Retirer
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <input
+                  type="file"
+                  multiple
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  className="text-sm"
+                  onChange={(e) => {
+                    const files = Array.from(e.target.files ?? [])
+                    if (files.length) void uploadGallery(files)
+                    e.target.value = ''
+                  }}
+                />
               </div>
             </Field>
           </section>

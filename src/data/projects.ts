@@ -84,6 +84,8 @@ export interface ProjectData {
   accent: ProjectAccent
   /** Chemin d'une capture d'écran (ex. `/projects/impayai.png`) — `null` sinon. */
   image: string | null
+  /** Captures supplémentaires, affichées dans la modale du projet. */
+  gallery: string[]
 }
 
 export interface Project extends Omit<ProjectData, 'icon'> {
@@ -92,6 +94,7 @@ export interface Project extends Omit<ProjectData, 'icon'> {
 
 export const projects: Project[] = (rawProjects as ProjectData[]).map((project) => ({
   ...project,
+  gallery: project.gallery ?? [],
   icon: projectIcons[project.icon] ?? Code,
 }))
 

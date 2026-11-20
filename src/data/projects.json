@@ -30,7 +30,8 @@
     "demo": "https://impay-ai-theta.vercel.app",
     "accent": "violet",
     "icon": "Brain",
-    "image": null
+    "image": null,
+    "gallery": []
   },
   {
     "id": "scolarite",
@@ -55,7 +56,8 @@
     "demo": null,
     "accent": "indigo",
     "icon": "ScrollText",
-    "image": null
+    "image": null,
+    "gallery": []
   },
   {
     "id": "stock",
@@ -85,6 +87,11 @@
     "demo": null,
     "accent": "indigo",
     "icon": "Package",
-    "image": "/projects/stock-tableau-de-bord.png"
+    "image": "/projects/stock-accueil.png",
+    "gallery": [
+      "/projects/stock-tableau-de-bord.png",
+      "/projects/stock-parametres.png",
+      "/projects/stock-guide.png"
+    ]
   }
 ]
