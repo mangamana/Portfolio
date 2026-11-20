@@ -59,26 +59,32 @@
   },
   {
     "id": "stock",
-    "name": "Application de gestion de stock",
-    "summary": "Application Excel/VBA permettant de suivre les entrées et sorties de stock.",
-    "context": "Automatisation bureautique réalisée sous Excel avec VBA.",
-    "problem": "Le suivi manuel des entrées et sorties de stock est long et source d’erreurs.",
-    "solution": "Un classeur Excel piloté par des macros VBA qui enregistre et suit les mouvements de stock.",
+    "name": "LaboStock — gestion de stock de réactifs",
+    "summary": "Application de bureau Excel/VBA pour gérer le stock de réactifs d’un laboratoire : entrées, sorties, alertes de seuil et de péremption, consommation et rapports.",
+    "context": "Application de bureau développée sous Excel avec VBA : toutes les opérations passent par des formulaires, les feuilles de données sont masquées et protégées.",
+    "problem": "Le suivi manuel des entrées et sorties de réactifs est long, source d’erreurs, et laisse passer les ruptures et les péremptions.",
+    "solution": "Un logiciel à interface de formulaires qui centralise maladies, réactifs, entrées et sorties, calcule le stock disponible et signale les ruptures, stocks faibles et péremptions proches sur un tableau de bord.",
     "features": [
-      "Suivi des entrées",
-      "Suivi des sorties",
-      "Automatisation via VBA"
+      "Tableau de bord avec alertes (ruptures, stocks faibles, péremptions)",
+      "Gestion des maladies et des réactifs",
+      "Entrées et sorties de stock",
+      "État du stock et suivi de la consommation",
+      "Rapports et exports",
+      "Import de maladies depuis Excel",
+      "Sauvegarde et historique des opérations",
+      "Protection par mot de passe et guide intégré"
     ],
     "tech": [
       "Excel",
-      "VBA"
+      "VBA",
+      "Application de bureau"
     ],
     "role": null,
     "status": null,
-    "github": null,
+    "github": "https://github.com/mangamana/labo-stock",
     "demo": null,
     "accent": "indigo",
     "icon": "Package",
-    "image": null
+    "image": "/projects/stock-tableau-de-bord.png"
   }
 ]
