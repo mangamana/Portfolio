@@ -34,16 +34,17 @@
     "gallery": []
   },
   {
-    "id": "scolarite",
-    "name": "Application de gestion de la scolarité",
-    "summary": "Application de gestion permettant de centraliser les informations relatives aux élèves, aux paiements et à la gestion de la scolarité.",
+    "id": "sys-gestion",
+    "name": "Sys Gestion",
+    "summary": "Application de bureau de gestion scolaire : suivi des élèves, de la scolarité, des paiements et des retards dans les établissements.",
     "context": "Application de bureau dédiée à la gestion de la scolarité.",
     "problem": "Les informations sur les élèves et leurs paiements sont souvent réparties entre plusieurs supports, ce qui complique le suivi.",
     "solution": "Une application unique qui regroupe les données des élèves, le suivi des paiements et la gestion courante de la scolarité.",
     "features": [
-      "Gestion des élèves",
+      "Suivi des élèves",
+      "Suivi de la scolarité",
       "Suivi des paiements",
-      "Centralisation des informations de scolarité"
+      "Suivi des retards"
     ],
     "tech": [
       "Python",
