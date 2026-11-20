@@ -94,5 +94,29 @@
       "/projects/stock-parametres.png",
       "/projects/stock-guide.png"
     ]
+  },
+  {
+    "id": "mana-solution",
+    "name": "Mana Solution",
+    "summary": "Application orientée vers la vérification des méthodes d’analyse en laboratoire, associant développement informatique et exploitation de données.",
+    "context": null,
+    "problem": null,
+    "solution": null,
+    "features": [
+      "Vérification des méthodes d’analyse en laboratoire",
+      "Exploitation de données"
+    ],
+    "tech": [
+      "Python",
+      "Analyse de données"
+    ],
+    "role": null,
+    "status": "En cours de développement.",
+    "github": null,
+    "demo": null,
+    "accent": "cyan",
+    "icon": "Database",
+    "image": null,
+    "gallery": []
   }
 ]

@@ -162,38 +162,40 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </Block>
                 )}
 
-                <Block title="Contexte">
-                  <p className="text-sm leading-relaxed text-muted">
-                    {project.context ?? 'À compléter'}
-                  </p>
-                </Block>
+                {project.context && (
+                  <Block title="Contexte">
+                    <p className="text-sm leading-relaxed text-muted">{project.context}</p>
+                  </Block>
+                )}
 
-                <Block title="Problème">
-                  <p className="text-sm leading-relaxed text-muted">
-                    {project.problem ?? 'À compléter'}
-                  </p>
-                </Block>
+                {project.problem && (
+                  <Block title="Problème">
+                    <p className="text-sm leading-relaxed text-muted">{project.problem}</p>
+                  </Block>
+                )}
 
-                <Block title="Solution">
-                  <p className="text-sm leading-relaxed text-muted">
-                    {project.solution ?? 'À compléter'}
-                  </p>
-                </Block>
+                {project.solution && (
+                  <Block title="Solution">
+                    <p className="text-sm leading-relaxed text-muted">{project.solution}</p>
+                  </Block>
+                )}
 
-                <Block title="Fonctionnalités">
-                  <ul className="grid gap-2 sm:grid-cols-2">
-                    {project.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2 text-sm text-muted">
-                        <CircleCheck
-                          size={15}
-                          aria-hidden
-                          className="mt-0.5 shrink-0 text-primary-soft"
-                        />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </Block>
+                {project.features.length > 0 && (
+                  <Block title="Fonctionnalités">
+                    <ul className="grid gap-2 sm:grid-cols-2">
+                      {project.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2 text-sm text-muted">
+                          <CircleCheck
+                            size={15}
+                            aria-hidden
+                            className="mt-0.5 shrink-0 text-primary-soft"
+                          />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </Block>
+                )}
 
                 <Block title="Technologies">
                   <ul className="flex flex-wrap gap-2">
@@ -208,10 +210,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </ul>
                 </Block>
 
-                <dl className="grid gap-6 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-2">
-                  <Field label="Rôle" value={project.role} />
-                  <Field label="État du projet" value={project.status} />
-                </dl>
+                {(project.role || project.status) && (
+                  <dl className="grid gap-6 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-2">
+                    {project.role && <Field label="Rôle" value={project.role} />}
+                    {project.status && <Field label="État du projet" value={project.status} />}
+                  </dl>
+                )}
 
                 {(project.github || project.demo) && (
                   <div className="flex flex-wrap gap-3">
