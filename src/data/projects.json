@@ -118,5 +118,39 @@
     "icon": "Database",
     "image": null,
     "gallery": []
+  },
+  {
+    "id": "suivi-vaccinal",
+    "name": "Suivi du statut vaccinal du personnel",
+    "summary": "Application de bureau Excel/VBA pour suivre le statut vaccinal du personnel d’un laboratoire de biologie moléculaire, avec échéances de rappel et alertes.",
+    "context": "Application de bureau développée sous Excel avec VBA : le personnel, les vaccinations et les paramètres se gèrent depuis des formulaires.",
+    "problem": null,
+    "solution": null,
+    "features": [
+      "Gestion du personnel (ajout, modification, désactivation d’un agent)",
+      "Saisie et suivi des doses de vaccin",
+      "Statut par agent : OK, à surveiller, action requise",
+      "Tableau de bord avec synthèse par vaccin et taux de couverture",
+      "Récapitulatif détaillé",
+      "Paramétrage des vaccins : validité, délai d’alerte, schéma complet",
+      "Journal des modifications"
+    ],
+    "tech": [
+      "Excel",
+      "VBA",
+      "Application de bureau"
+    ],
+    "role": null,
+    "status": "Terminé.",
+    "github": null,
+    "demo": null,
+    "accent": "amber",
+    "icon": "Hospital",
+    "image": "/projects/vaccins-menu.png",
+    "gallery": [
+      "/projects/vaccins-tableau-de-bord.png",
+      "/projects/vaccins-fiche-agent.png",
+      "/projects/vaccins-saisie-doses.png"
+    ]
   }
 ]
