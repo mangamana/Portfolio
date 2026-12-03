@@ -99,6 +99,10 @@
     font-family: var(--font-sans);
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
+    /* Le contenu n'est pas sélectionnable ; les champs de saisie le restent. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
     overflow-x: clip;
     transition:
       background-color 0.45s ease,
@@ -117,6 +121,19 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable='true'] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-drag: none;
   }
 
   :focus-visible {
