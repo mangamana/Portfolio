@@ -25,7 +25,7 @@ export const formation: JourneyEntry[] = [
     id: 'licence-ia-big-data',
     category: 'formation',
     title: 'Licence Intelligence Artificielle & Big Data',
-    organisation: 'Collège de Paris Supérieur / Ascencia Keyce',
+    organisation: 'Ascencia Keyce',
     location: 'Lomé, Togo',
     period: null,
     description:
